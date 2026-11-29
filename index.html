@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f8fc"><meta name="description" content="WORLD PULSE – interaktive Weltbevölkerungsuhr, Personen-Explorer und Demografie-Simulation.">
+<title>WORLD PULSE — The Human Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="topline"><span class="pulse-dot"></span> GLOBAL POPULATION SYSTEM <span class="top-right">ESTIMATES · LIVE MODEL</span></div>
+<header class="hero">
+<div class="eyebrow">WORLD / 001 · HUMANITY</div>
+<h1>WORLD <span>PULSE</span></h1>
+<p>Eine Erde. Milliarden Geschichten. Ein Index.</p>
+<div class="hero-actions"><button class="btn-primary" data-jump="explorer">PERSON INDEX öffnen ↗</button><button class="btn-quiet" data-jump="simulator">Simulation starten</button></div>
+</header>
+<main>
+<section class="population-panel">
+<div class="section-top"><span class="eyebrow">01 / PLANETARY COUNT</span><span class="live-pill"><i></i> SIMULATED LIVE</span></div>
+<div class="big-number" id="population">8,300,000,000</div>
+<div class="number-label">ESTIMATED HUMANS ALIVE</div>
+<div class="stats-grid">
+<div class="stat"><div class="stat-label">BIRTHS TODAY</div><strong id="births">+0</strong><small>≈ 4.3 / second</small></div>
+<div class="stat"><div class="stat-label">DEATHS TODAY</div><strong id="deaths">−0</strong><small>≈ 2.0 / second</small></div>
+<div class="stat"><div class="stat-label">NET GROWTH</div><strong id="net">+0</strong><small>≈ 2.3 / second</small></div>
+<div class="stat"><div class="stat-label">SINCE YOU OPENED</div><strong id="since">+0</strong><small>net people</small></div>
+</div>
+<div class="counter-note">Zahlen laufen als statistische Schätzung weiter, nicht als echte Live-Erfassung von Geburten.</div>
+</section>
+<section class="country-panel">
+<div class="section-top"><span class="eyebrow">02 / COUNTRY SIGNAL</span><span class="number-label">TOP POPULATIONS</span></div>
+<div class="country-search-wrap"><input id="countrySearch" placeholder="Land suchen … (z. B. Deutschland)" aria-label="Land suchen"><button id="randomCountry" title="Zufälliges Land">RANDOM ↗</button></div>
+<div id="countryList" class="country-list"></div>
+<div id="countryDetail" class="country-detail"><div class="detail-hint">WÄHLE EIN LAND, UM DATEN ZU LADEN</div></div>
+</section>
+<section class="explorer" id="explorer">
+<div class="section-top"><span class="eyebrow">03 / HUMAN INDEX</span><span class="number-label">PERSON NUMBER EXPLORER</span></div>
+<h2>Welche Nummer bist du?</h2>
+<p class="section-desc">Lade einen beliebigen Index. Finde heraus, wie viele Menschen vor dir geboren wurden, oder spring direkt zu einer Nummer.</p>
+<div class="explorer-controls"><div class="field"><label>DEIN GEBURTSDATUM</label><input id="birthDate" type="date" min="1900-01-01"></div><button class="btn-primary" id="calcRank">INDEX BERECHNEN ↗</button></div>
+<div class="rank-result" id="rankResult"><div class="rank-placeholder">DEIN INDEX WARTET</div></div>
+<div class="load-number"><label for="personNumber">ODER PERSON-NUMMER DIREKT LADEN</label><div class="inline-input"><input id="personNumber" type="number" min="1" max="120000000000" placeholder="z. B. 8.000.000.000"><button id="loadPerson">LOAD ↗</button><button id="randomPerson" class="outline">ZUFALL</button></div></div>
+<div class="person-card" id="personCard"></div>
+</section>
+<section class="timeline-panel">
+<div class="section-top"><span class="eyebrow">04 / TIME MACHINE</span><span class="number-label">POPULATION SNAPSHOT</span></div>
+<h2>Die Zeit zurückspulen.</h2><p class="section-desc">Ziehe den Regler und sieh, wie die Weltbevölkerung sich verändert hat. Werte sind grobe historische Schätzungen.</p>
+<div class="year-row"><span>1800</span><strong id="yearLabel">2026</strong><span>2100</span></div>
+<input type="range" min="1800" max="2100" value="2026" id="yearSlider">
+<div class="timeline-result"><strong id="yearPop">8.3 Mrd.</strong><span id="yearCaption">Menschen auf der Erde · Schätzung</span></div>
+<div class="milestones" id="milestones"></div>
+</section>
+<section class="sim-panel" id="simulator">
+<div class="section-top"><span class="eyebrow">05 / WHAT IF?</span><span class="number-label">POPULATION SIMULATOR</span></div>
+<h2>Was wäre, wenn?</h2><p class="section-desc">Dreh an den Wachstumsraten und springe in die Zukunft. Reines Modell, keine Vorhersage.</p>
+<div class="sim-grid">
+<div class="field"><label>GEBURTEN / SEKUNDE <b id="birthRateLabel">4.3</b></label><input type="range" min="0" max="10" step=".1" value="4.3" id="birthRate"></div>
+<div class="field"><label>TODESFÄLLE / SEKUNDE <b id="deathRateLabel">2.0</b></label><input type="range" min="0" max="10" step=".1" value="2" id="deathRate"></div>
+<div class="field"><label>ZEITSPRUNG <b id="yearsLabel">25 Jahre</b></label><input type="range" min="1" max="100" step="1" value="25" id="years"></div>
+</div>
+<div class="simulation-output"><span>MODELED POPULATION AFTER <b id="simYears">25</b> YEARS</span><strong id="simPop">—</strong><small id="simDelta">—</small></div>
+<button class="btn-quiet reset" id="resetSim">MODEL RESET</button>
+</section>
+<footer><span>WORLD PULSE / 001</span><span>DEMO · ESTIMATES · NO LIVE CENSUS</span><span>Made for curiosity.</span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
